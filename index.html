@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>發現你的樂齡日光樂園 - 日照風格與靈魂特質測驗</title>
+    <style>
+        :root {
+            --primary-color: #4a6b5d;
+            --primary-hover: #3b564a;
+            --secondary-color: #8c9e90;
+            --accent-color: #d9825b;
+            --accent-light: #f7e6de;
+            --bg-color: #f7f5f0;
+            --card-bg: #ffffff;
+            --text-color: #383431;
+            --sub-text: #6e6862;
+            --border-color: #e3ded6;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "PingFang TC", "Microsoft JhengHei", "Heiti TC", serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+            margin: 0;
+            padding: 24px 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            max-width: 640px;
+            width: 100%;
+            padding: 40px 32px;
+            border-radius: 20px;
+            box-shadow: 0 12px 32px rgba(74, 107, 93, 0.08);
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px dashed var(--border-color);
+            padding-bottom: 24px;
+            margin-bottom: 32px;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--accent-light);
+            color: var(--accent-color);
+            font-size: 13px;
+            font-weight: bold;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        .header h1 {
+            color: var(--primary-color);
+            font-size: 26px;
+            margin: 0 0 10px 0;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 14px;
+            color: var(--sub-text);
+            margin: 0;
+        }
+
+        .question-card {
+            margin-bottom: 32px;
+        }
+
+        .question-tag {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent-color);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .question-title {
+            font-size: 17px;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 14px 18px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            background-color: #faf9f6;
+            font-size: 15px;
+        }
+
+        .option-label:hover {
+            border-color: var(--secondary-color);
+            background-color: #f0f4f1;
+            transform: translateY(-1px);
+        }
+
+        input[type="radio"] {
+            margin-right: 14px;
+            accent-color: var(--primary-color);
+            width: 19px;
+            height: 19px;
+            flex-shrink: 0;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: #ffffff;
+            border: none;
+            padding: 16px;
+            font-size: 17px;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            letter-spacing: 2px;
+            box-shadow: 0 4px 12px rgba(74, 107, 93, 0.2);
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* 測驗結果區塊 */
+        .result-container {
+            display: none;
+            text-align: center;
+            padding: 10px 0;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-icon {
+            font-size: 48px;
+            margin-bottom: 8px;
+        }
+
+        .result-badge {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        .result-title {
+            font-size: 26px;
+            color: var(--primary-color);
+            margin: 0 0 18px 0;
+            font-weight: 700;
+        }
+
+        .result-box {
+            background-color: #f7f5f0;
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 24px;
+            text-align: left;
+            margin-bottom: 28px;
+        }
+
+        .result-section-title {
+            font-size: 15px;
+            font-weight: bold;
+            color: var(--accent-color);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .result-section-content {
+            font-size: 14px;
+            color: var(--text-color);
+            margin-bottom: 16px;
+            line-height: 1.7;
+        }
+
+        .result-section-content:last-child {
+            margin-bottom: 0;
+        }
+
+        .btn-restart {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            padding: 12px 28px;
+            font-size: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+
+        .btn-restart:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- 測驗抬頭 -->
+    <div class="header">
+        <span class="badge">樂齡風格心智測驗</span>
+        <h1>☀️ 尋找你的樂齡日光樂園</h1>
+        <p>回答 5 個日常生活情境選擇，為您或長者測出最契合靈魂的日照生活型態！</p>
+    </div>
+
+    <!-- 問卷表單 -->
+    <form id="quizForm">
+        <!-- Q1 -->
+        <div class="question-card">
+            <div class="question-tag">QUESTION 01</div>
+            <div class="question-title">🌞 清晨醒來，陽光灑進房間，你理想中最理想的晨間節奏是？</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q1" value="A" required> 坐在陽台或花園，喝茶賞花、呼吸新鮮空氣</label>
+                <label class="option-label"><input type="radio" name="q1" value="B"> 動動身體伸展筋骨，播放老歌讓活力滿格</label>
+                <label class="option-label"><input type="radio" name="q1" value="C"> 動腦解謎、看報紙或閱讀，享受專注寧靜</label>
+                <label class="option-label"><input type="radio" name="q1" value="D"> 熱情邀約熟識的好友聚聚，開心熱鬧閒聊</label>
+            </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="question-card">
+            <div class="question-tag">QUESTION 02</div>
+            <div class="question-title">🎨 當你有大半天的空閒時間，你最希望投入哪種體驗？</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q2" value="A" required> 手工藝創作、園藝植栽，享受手作的優雅質感</label>
+                <label class="option-label"><input type="radio" name="q2" value="B"> 輕運動、甩手功或瑜珈，讓身體保持靈活健康</label>
+                <label class="option-label"><input type="radio" name="q2" value="C"> 桌遊益智、棋藝切磋或健腦遊戲，挑戰邏輯思考</label>
+                <label class="option-label"><input type="radio" name="q2" value="D"> 合唱卡拉OK、團體遊戲，大家聚在一起充滿歡笑</label>
+            </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="question-card">
+            <div class="question-tag">QUESTION 03</div>
+            <div class="question-title">🍱 美好的午餐時間到了，你對於餐點與環境最看重什麼？</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q3" value="A" required> 擺盤精緻、色香味俱全，注重生活品味與儀式感</label>
+                <label class="option-label"><input type="radio" name="q3" value="B"> 營養均衡、養生清爽，吃完身體輕鬆無負擔</label>
+                <label class="option-label"><input type="radio" name="q3" value="C"> 菜色衛生乾淨、調味適中，簡單踏實的家常滋味</label>
+                <label class="option-label"><input type="radio" name="q3" value="D"> 豐盛多樣、大家圍桌同樂，有說有笑有熱絡氛圍</label>
+            </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="question-card">
+            <div class="question-tag">QUESTION 04</div>
+            <div class="question-title">🚗 如果日照中心安排了一趟專屬接送，你最希望車上的氛圍是？</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q4" value="A" required> 平穩安靜，沿途可以欣賞窗外風景放鬆心情</label>
+                <label class="option-label"><input type="radio" name="q4" value="B"> 準時舒適，有貼心照服員無微不至的輕聲關懷</label>
+                <label class="option-label"><input type="radio" name="q4" value="C"> 秩序井然，行程順暢安全，給人極高的安全感</label>
+                <label class="option-label"><input type="radio" name="q4" value="D"> 播放懷舊經典金曲，大家在車上歡樂哼唱交流</label>
+            </div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="question-card">
+            <div class="question-tag">QUESTION 05</div>
+            <div class="question-title">🏡 你期待「理想中的日照第二家園」能帶給你什麼核心感受？</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q5" value="A" required> 像溫馨美麗的藝文沙龍，陶冶心靈充滿美感</label>
+                <label class="option-label"><input type="radio" name="q5" value="B"> 像專業的健康促進活力館，讓人充滿青春動能</label>
+                <label class="option-label"><input type="radio" name="q5" value="C"> 像沉靜智慧的智多星樂園，靈活腦力預防退化</label>
+                <label class="option-label"><input type="radio" name="q5" value="D"> 像溫暖熱絡的大家庭，隨時有人關心陪伴不孤單</label>
+            </div>
+        </div>
+
+        <button type="submit" class="btn-submit">解析我的樂齡風格 ➔</button>
+    </form>
+
+    <!-- 測驗結果顯示區 -->
+    <div id="resultContainer" class="result-container">
+        <div id="resultIcon" class="result-icon">🌿</div>
+        <span class="result-badge">你的樂齡風格基因</span>
+        <h2 id="resultTitle" class="result-title">——</h2>
+        
+        <div class="result-box">
+            <div class="result-section-title">✨ 靈魂特質解析</div>
+            <div id="descTrait" class="result-section-content">——</div>
+
+            <div class="result-section-title">🌿 最適日照課程與活動安排</div>
+            <div id="descActivity" class="result-section-content">——</div>
+
+            <div class="result-section-title">🍱 專屬照顧與服務體驗建議</div>
+            <div id="descService" class="result-section-content">——</div>
+        </div>
+
+        <button class="btn-restart" onclick="location.reload()">重新測驗 ↺</button>
+    </div>
+</div>
+
+<script>
+    // 結果資料庫
+    const dayCareResults = {
+        A: {
+            icon: "🌸",
+            title: "典雅藝文型 —— 綠意手作質感花園",
+            trait: "您擁有高雅且細膩的性格，對美感與生活品質有著自我追求。不喜歡過於喧鬧的場合，更享受安靜創作與被美感包圍的時光。",
+            activity: "<b>推薦活動：</b>植物園藝綠手指、押花與繪畫創作、微風花園散步、香氛手作與品茶賞樂。",
+            service: "<b>服務建議：</b>偏好具備自然採光與綠化景觀的日照環境，餐點注重精緻度與視覺感受，適合中等頻率（每週 2-3 天）的質感參與。"
+        },
+        B: {
+            icon: "🏃‍♂️",
+            title: "活力健美型 —— 青春動能健康俱樂部",
+            trait: "您心態年輕、朝氣蓬勃！重視身體健康與體能狀態，樂於挑戰自我，喜歡讓生命隨時保持在活力充沛的運轉狀態。",
+            activity: "<b>推薦活動：</b>樂齡椅子瑜珈、打擊樂律動、甩手舒壓操、社區輕旅行散步、彈力帶核心伸展。",
+            service: "<b>服務建議：</b>適合每日或高頻率（每週 4-5 天）參與。極度看重營養均衡的膳食規劃與專業的物理伸展指導，接送服務需講求時間精準效率。"
+        },
+        C: {
+            icon: "🧠",
+            title: "睿智思考型 —— 健腦益智智慧樂苑",
+            trait: "您沉著冷靜、注重條理與思考。喜歡探究新鮮事物與知識，腦筋靈活，在專注解謎與策略思考時能感到極大的樂趣與成就感。",
+            activity: "<b>推薦活動：</b>健腦麻將與桌遊切磋、圍棋棋藝、主題講座閱覽、數位平板遊戲、懷舊故事主題討論。",
+            service: "<b>服務建議：</b>偏好安靜有秩序的獨立活動空間，適合定時定量（每週 3-4 天）參與，重視日照人員的專業溝通與尊嚴維護。"
+        },
+        D: {
+            icon: "☀️",
+            title: "溫暖社交型 —— 歡笑同樂熱情大家庭",
+            trait: "您性格隨和溫暖，是大家的開心果！熱愛與人互動交流，在熱絡歡樂的團體氣氛中能獲得源源不絕的精神能量。",
+            activity: "<b>推薦活動：</b>老歌卡拉OK歡唱、節慶團圓大聚會、團體烘焙廚藝、懷舊金曲同樂會、社區志工參訪。",
+            service: "<b>服務建議：</b>非常適合全勤型（每週 5 天）日照體驗。期待充滿笑容與熱情的照服團隊，接送車上喜歡有同伴聊天交流，重享受「大家庭」般的包容陪伴。"
+        }
+    };
+
+    document.getElementById('quizForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // 計算各選項數量
+        const counts = { A: 0, B: 0, C: 0, D: 0 };
+        const formData = new FormData(this);
+        
+        for (let pair of formData.entries()) {
+            counts[pair[1]]++;
+        }
+
+        // 找出選擇最多的選項
+        let maxOption = 'A';
+        let maxCount = 0;
+        for (let opt in counts) {
+            if (counts[opt] > maxCount) {
+                maxCount = counts[opt];
+                maxOption = opt;
+            }
+        }
+
+        // 渲染結果
+        const result = dayCareResults[maxOption];
+        document.getElementById('resultIcon').innerHTML = result.icon;
+        document.getElementById('resultTitle').innerHTML = result.title;
+        document.getElementById('descTrait').innerHTML = result.trait;
+        document.getElementById('descActivity').innerHTML = result.activity;
+        document.getElementById('descService').innerHTML = result.service;
+
+        // 切換顯示
+        document.getElementById('quizForm').style.display = 'none';
+        document.getElementById('resultContainer').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+</script>
+
+</body>
+</html>
